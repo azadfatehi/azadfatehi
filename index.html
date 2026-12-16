@@ -1387,15 +1387,10 @@ window.addEventListener("load", function() {
         };
     }
 });
-// 🔇 قطع کامل و سراسری تمام صداهای بازی (بی‌صدا کردن موتور صوتی)
-window.AudioContext = function() { return null; };
-window.webkitAudioContext = function() { return null; };
+// 🔇 قطع قطعی و اجباری موتور صوتی و بستن خروجی صدا
+if (typeof audioCtx !== "undefined" && audioCtx) { audioCtx.close(); }
+window.AudioContext = window.webkitAudioContext = function() { return { createOscillator: () => ({ connect:()=>{}, start:()=>{}, stop:()=>{}, frequency:{setValueAtTime:()=>{}, exponentialRampToValueAtTime:()=>{}, linearRampToValueAtTime:()=>{}} }), createGain: () => ({ connect:()=>{}, gain:{setValueAtTime:()=>{}, exponentialRampToValueAtTime:()=>{}} }), createBufferSource: () => ({ connect:()=>{}, start:()=>{}, stop:()=>{}, disconnect:()=>{} }), createBiquadFilter: () => ({ connect:()=>{}, frequency:{setValueAtTime:()=>{}}, Q:{setValueAtTime:()=>{}} }), createBuffer: () => ({ getChannelData: () => new Float32Array(10) }), destination: {}, currentTime: 0, sampleRate: 44100 }; };
 HTMLMediaElement.prototype.play = function() { return Promise.resolve(); };
-window.playLaunchSound = function() {};
-window.playClickSound = function() {};
-window.playCheeringSound = function() {};
-window.playDisappointmentSound = function() {};
-window.playStadiumAudio = function() {};
 
     </script>
 </body>
