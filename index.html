@@ -1387,6 +1387,15 @@ window.addEventListener("load", function() {
         };
     }
 });
+// 🔇 قطع کامل و سراسری تمام صداهای بازی (بی‌صدا کردن موتور صوتی)
+window.AudioContext = function() { return null; };
+window.webkitAudioContext = function() { return null; };
+HTMLMediaElement.prototype.play = function() { return Promise.resolve(); };
+window.playLaunchSound = function() {};
+window.playClickSound = function() {};
+window.playCheeringSound = function() {};
+window.playDisappointmentSound = function() {};
+window.playStadiumAudio = function() {};
 
     </script>
 </body>
