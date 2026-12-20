@@ -178,28 +178,42 @@
         <button class="stadium-btn secondary" style="width:100%; margin-bottom:20px; text-align:right;" onclick="showCustomPopup('ممنون از حمایت شما بازیکن گرامی! درگاه‌های حمایتی به زودی فعال می‌شوند.', '💖', 'تایید و برگشت', false)">☕ حمایت از توسعه‌دهنده</button>
         <button class="stadium-btn primary" style="width:100%;" onclick="document.getElementById('loginMenuDrawer').classList.remove('open'); document.getElementById('loginOverlay').style.display='none';">بستن پنجره راهنما</button>
     </div>
-    <!-- 🏟️ بازسازی کامل منوی اصلی تدارکات و راه‌اندازی استادیوم مسابقه -->
+    <!-- 🏟️ بازسازی منوی اصلی تدارکات همراه با کارت جدول سابقه ۳ بازی اخیر -->
     <div id="setupMenu">
         
-        <!-- 📱 نوار تراز شده و باریک وضعیت بالایی (هدر بازی) -->
-        <div class="profile-bar">
-            <!-- 👤 نام بازیکن در سمت راست -->
-            <span id="welcomeUserName">👤 بازیکن: رضا</span>
-            <!-- 💰 بانک در وسط -->
-            <span id="walletValueUi" style="color:#00e676;">💰 بانک: ۶ تیله</span>
-            <!-- ☰ منوی همبرگری در سمت چپ -->
-            <div id="gearBtn" title="تنظیمات پیشرفته استادیوم">☰</div>
+        <!-- 📱 نوار وضعیت بالایی (نام بازیکن، دارایی و منوی همبرگری) -->
+        <div class="profile-bar" style="background:rgba(10,12,28,0.85); border:1px solid #ffd700; border-radius:16px; padding:10px 18px; box-shadow:0 6px 20px rgba(0,0,0,0.5);">
+            <span id="welcomeUserName" style="font-weight:900; color:#fff;">👤 بازیکن: مهمان</span>
+            <span id="walletValueUi" style="color:#00e676; font-weight:900;">💰 بانک: ۰ تیله</span>
+            <div id="gearBtn" title="تنظیمات پیشرفته استادیوم" style="cursor:pointer; font-size:20px; color:#00b0ff;">☰</div>
+        </div>
+
+        <!-- 📊 پلاک دارایی و جدول سابقه ۳ رقابت اخیر در گوشه صفحه -->
+        <div id="playerHistoryCard" style="position:absolute; top:95px; right:16px; width:235px; background:rgba(10,12,28,0.88); backdrop-filter:blur(10px); border:2px solid #ffd700; border-radius:18px; padding:12px; color:#fff; font-size:12px; z-index:110; box-shadow:0 10px 25px rgba(0,0,0,0.6); text-align:right;">
+            <div id="cardWalletTitle" style="color:#ffd700; font-weight:900; font-size:13px; border-bottom:1px solid rgba(255,215,0,0.3); padding-bottom:6px; margin-bottom:8px;">💰 دارایی فعلی: ۰ تیله</div>
+            <div style="color:#b0bec5; font-weight:bold; font-size:11px; margin-bottom:6px;">📜 کارنامه ۳ بازی اخیر:</div>
+            <table style="width:100%; border-collapse:collapse; text-align:center; font-size:11px;">
+                <thead>
+                    <tr style="color:#00b0ff; border-bottom:1px solid rgba(255,255,255,0.15);">
+                        <th style="padding:4px;">نتیجه</th>
+                        <th style="padding:4px;">تیله</th>
+                        <th style="padding:4px;">بانک</th>
+                    </tr>
+                </thead>
+                <tbody id="recentMatchesBody">
+                    <tr><td colspan="3" style="padding:8px; color:#888;">هنوز مسابقه‌ای ثبت نشده</td></tr>
+                </tbody>
+            </table>
         </div>
         
-        <!-- 🎯 دکمه شروع دایره‌ای بزرگ جذاب شما کاملاً متمرکز در وسط صفحه -->
-        <div class="circle-start-btn" id="startBtn" style="margin-top: 40px;">
+        <!-- 🎯 دکمه شروع دایره‌ای بزرگ در مرکز صفحه -->
+        <div class="circle-start-btn" id="startBtn" style="margin-top: 80px;">
             <span>🎯</span>
             <span style="font-weight: 900;">شروع</span>
             <span style="font-size:10px; opacity:0.8;">کل مسابقه</span>
         </div>
         
     </div>
-
     <!-- 🔧 کشوی اختصاصی تنظیمات اتمسفر زمین و تعداد نفرات مسابقه -->
     <div class="drawer-overlay" id="overlay"></div>
     <div class="stadium-drawer" id="settingsDrawer">
@@ -1404,6 +1418,28 @@ setInterval(function() {
         let bal = uid ? (localStorage.getItem(`pmarbles_${uid}`) || 0) : "مهمان";
         txt.innerText = uid ? `💰 بانک: ${bal} تیله` : "💰 بانک: حالت مهمان";
     } else { bar.style.display = "none"; }
+}, 1000);
+// 📜 به‌روزرسانی خودکار جدول سابقه ۳ بازی اخیر و دارایی در صفحه شروع
+setInterval(function() {
+    let uid = localStorage.getItem("currentNationalId") || (typeof currentNationalId !== "undefined" ? currentNationalId : "");
+    let titleEl = document.getElementById("cardWalletTitle");
+    let bodyEl = document.getElementById("recentMatchesBody");
+    if (!titleEl || !bodyEl) return;
+    if (!uid || (typeof isQuickRandomMode !== "undefined" && isQuickRandomMode)) {
+        titleEl.innerText = "👤 حالت بازیکن مهمان";
+        bodyEl.innerHTML = `<tr><td colspan="3" style="padding:6px; color:#888;">مخصوص اعضای دارای رمز</td></tr>`;
+        return;
+    }
+    let bal = localStorage.getItem(`pmarbles_${uid}`) || 10;
+    let name = localStorage.getItem(`pname_${uid}`) || "بازیکن";
+    titleEl.innerText = `👤 ${name} | 💰 ${bal} تیله`;
+    let history = JSON.parse(localStorage.getItem(`phistory_${uid}`)) || [];
+    bodyEl.innerHTML = history.length === 0 ? `<tr><td colspan="3" style="padding:6px; color:#888;">هنوز رقابتی ثبت نشده</td></tr>` : "";
+    history.slice(0, 3).forEach(h => {
+        let color = h.won > 0 ? "#00e676" : "#ff5252";
+        let status = h.won > 0 ? "🏆 برد" : "❌ باخت";
+        bodyEl.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:4px; color:${color}; font-weight:bold;">${status}</td><td style="padding:4px;">${h.won > 0 ? '+'+h.won : h.won}</td><td style="padding:4px; color:#ffd700;">${h.bank}</td></tr>`;
+    });
 }, 1000);
 
     </script>
