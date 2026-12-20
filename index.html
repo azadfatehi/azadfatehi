@@ -767,7 +767,7 @@
             updateWeatherParticles(); drawWeather(); requestAnimationFrame(gameLoop);
         }
 
-        // 📊 تابع صدور رسمی کارنامه نهایی و کسر/واریز دقیق تیله‌های بانک بازیکنان
+// 📊 تابع صدور رسمی کارنامه نهایی و کسر/واریز دقیق تیله‌های بانک بازیکنان
         function showFinalScoreboard() {
             gameLoopRunning = false; 
             if(canvas) canvas.style.display = "none"; 
@@ -777,24 +777,24 @@
             const tableBody = document.getElementById("stadiumScoreboardBody");
             if (tableBody) {
                 tableBody.innerHTML = "";
+                let activeMainId = localStorage.getItem("currentNationalId") || currentNationalId || "";
                 for (let i = 0; i < selectedPlayerCount; i++) {
                     let pName = playerNames[i] || `بازیکن ${i + 1}`;
-                    let pId = playerNationalIds[i] || "";
-                    let wonThisRound = playerScores[i] || 0;
+                    let pId = (i === 0 && activeMainId !== "") ? activeMainId : (playerNationalIds[i] || "");
+                    let wonThisRound = parseInt(playerScores[i]) || 0;
                     let currentBank = "";
                     
-                    if (isQuickRandomMode) {
+                    if (isQuickRandomMode || pId === "") {
                         currentBank = "حالت مهمان";
                     } else {
-                        let oldBank = (pId === currentNationalId) ? totalMarblesOwned : (parseInt(localStorage.getItem(`pmarbles_${pId}`)) || 0);
+                        let storedBank = localStorage.getItem(`pmarbles_${pId}`);
+                        let oldBank = (storedBank !== null) ? parseInt(storedBank) : 10;
                         let newBankValue = oldBank + wonThisRound;
                         
-                        if (pId === currentNationalId) {
+                        localStorage.setItem(`pmarbles_${pId}`, newBankValue);
+                        if (pId === activeMainId) {
                             totalMarblesOwned = newBankValue;
-                            localStorage.setItem(`pmarbles_${pId}`, totalMarblesOwned);
-                            localStorage.setItem("totalMarblesOwned", totalMarblesOwned);
-                        } else if (pId !== "") {
-                            localStorage.setItem(`pmarbles_${pId}`, newBankValue);
+                            localStorage.setItem("totalMarblesOwned", newBankValue);
                         }
                         currentBank = newBankValue + " تیله";
                     }
@@ -809,7 +809,7 @@
                     tableBody.appendChild(row);
                 }
             }
-            updateWalletUI();
+            if (typeof updateWalletUI === "function") updateWalletUI();
             document.getElementById("scoreboardScreen").style.display = "flex"; 
             showGameToast("🎉 نتایج ثبت و کارنامه دائمی صادر شد!");
         }
