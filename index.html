@@ -304,6 +304,10 @@
     <div id="liveWalletBar" style="position:fixed; top:16px; left:16px; background:rgba(14,14,38,0.75); backdrop-filter:blur(8px); border:1px solid rgba(255,215,0,0.45); border-radius:14px; padding:8px 14px; color:#fff; font-size:12px; font-weight:bold; z-index:120; display:none; align-items:center; gap:8px; box-shadow:0 4px 12px rgba(0,0,0,0.3);">
         <span id="liveWalletText">💰 بانک: ۰ تیله</span>
     </div>
+    <!-- 🎯 پلاک نوبت‌دهی زنده در بالای وسط میدان بازی -->
+    <div id="turnBannerUi" style="position:fixed; top:16px; left:50%; transform:translateX(-50%); background:rgba(10,12,28,0.82); backdrop-filter:blur(8px); border:2px solid #00e676; border-radius:16px; padding:8px 20px; color:#fff; font-size:13px; font-weight:900; z-index:120; display:none; align-items:center; gap:8px; box-shadow:0 6px 20px rgba(0,0,0,0.5), 0 0 12px rgba(0,230,118,0.3); white-space:nowrap;">
+        <span id="turnBannerText">🎯 نوبت پرتاب: بازیکن ۱</span>
+    </div>
 
     <canvas id="canvas"></canvas>
 
@@ -1443,6 +1447,20 @@ setInterval(function() {
         });
     }
 }, 800);
+		// 🎯 به‌روزرسانی خودکار پلاک نوبت‌دهی در بالای میدان بازی
+setInterval(function() {
+    let banner = document.getElementById("turnBannerUi");
+    let textEl = document.getElementById("turnBannerText");
+    let canvasEl = document.getElementById("canvas");
+    if (!banner || !textEl || !canvasEl) return;
+    if (canvasEl.style.display === "block") {
+        banner.style.display = "flex";
+        let idx = (typeof currentPlayerIndex !== "undefined") ? currentPlayerIndex : 0;
+        let pName = (typeof playerNames !== "undefined" && playerNames[idx]) ? playerNames[idx] : "بازیکن ۱";
+        textEl.innerText = `🎯 نوبت پرتاب: ${pName}`;
+    } else { banner.style.display = "none"; }
+}, 300);
+
     </script>
 </body>
 </html>
