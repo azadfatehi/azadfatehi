@@ -185,8 +185,8 @@
         <!-- ☰ دکمه همبرگری مستقل در گوشه چپ بالای صفحه -->
         <div id="gearBtn" title="تنظیمات پیشرفته استادیوم" style="position:absolute; top:20px; left:20px; width:44px; height:44px; border-radius:12px; background:rgba(10,12,28,0.85); border:2px solid #00b0ff; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; color:#00b0ff; z-index:110; box-shadow:0 4px 15px rgba(0,0,0,0.5);">☰</div>
 
-        <!-- 📊 جدول واحد: نام بازیکن، دارایی فعلی و سابقه ۳ رقابت اخیر -->
-        <div id="playerHistoryCard" style="position:absolute; top:85px; right:20px; width:245px; background:rgba(10,12,28,0.88); backdrop-filter:blur(10px); border:2px solid #ffd700; border-radius:18px; padding:14px; color:#fff; font-size:12px; z-index:110; box-shadow:0 10px 25px rgba(0,0,0,0.6); text-align:right;">
+        <!-- 📊 جدول واحد و مستقل: نام بازیکن، دارایی فعلی و سابقه ۳ رقابت اخیر -->
+        <div id="playerHistoryCard" style="position:absolute; top:30px; right:20px; width:245px; background:rgba(10,12,28,0.88); backdrop-filter:blur(10px); border:2px solid #ffd700; border-radius:18px; padding:14px; color:#fff; font-size:12px; z-index:110; box-shadow:0 10px 25px rgba(0,0,0,0.6); text-align:right;">
             <div id="cardPlayerName" style="color:#00b0ff; font-weight:900; font-size:14px; margin-bottom:4px;">👤 بازیکن: در حال بارگذاری...</div>
             <div id="cardWalletTitle" style="color:#00e676; font-weight:900; font-size:13px; border-bottom:1px solid rgba(255,215,0,0.3); padding-bottom:8px; margin-bottom:8px;">💰 دارایی فعلی: ۰ تیله</div>
             <div style="color:#ffd700; font-weight:bold; font-size:11px; margin-bottom:6px;">📜 کارنامه ۳ بازی اخیر:</div>
@@ -206,33 +206,6 @@
         
         <!-- 🎯 دکمه شروع دایره‌ای بزرگ در مرکز صفحه -->
         <div class="circle-start-btn" id="startBtn" style="margin-top: 60px;">
-            <span>🎯</span>
-            <span style="font-weight: 900;">شروع</span>
-            <span style="font-size:10px; opacity:0.8;">کل مسابقه</span>
-        </div>
-        
-    </div>
-
-        <!-- 📊 پلاک دارایی و جدول سابقه ۳ رقابت اخیر در گوشه صفحه -->
-        <div id="playerHistoryCard" style="position:absolute; top:95px; right:16px; width:235px; background:rgba(10,12,28,0.88); backdrop-filter:blur(10px); border:2px solid #ffd700; border-radius:18px; padding:12px; color:#fff; font-size:12px; z-index:110; box-shadow:0 10px 25px rgba(0,0,0,0.6); text-align:right;">
-            <div id="cardWalletTitle" style="color:#ffd700; font-weight:900; font-size:13px; border-bottom:1px solid rgba(255,215,0,0.3); padding-bottom:6px; margin-bottom:8px;">💰 دارایی فعلی: ۰ تیله</div>
-            <div style="color:#b0bec5; font-weight:bold; font-size:11px; margin-bottom:6px;">📜 کارنامه ۳ بازی اخیر:</div>
-            <table style="width:100%; border-collapse:collapse; text-align:center; font-size:11px;">
-                <thead>
-                    <tr style="color:#00b0ff; border-bottom:1px solid rgba(255,255,255,0.15);">
-                        <th style="padding:4px;">نتیجه</th>
-                        <th style="padding:4px;">تیله</th>
-                        <th style="padding:4px;">بانک</th>
-                    </tr>
-                </thead>
-                <tbody id="recentMatchesBody">
-                    <tr><td colspan="3" style="padding:8px; color:#888;">هنوز مسابقه‌ای ثبت نشده</td></tr>
-                </tbody>
-            </table>
-        </div>
-        
-        <!-- 🎯 دکمه شروع دایره‌ای بزرگ در مرکز صفحه -->
-        <div class="circle-start-btn" id="startBtn" style="margin-top: 80px;">
             <span>🎯</span>
             <span style="font-weight: 900;">شروع</span>
             <span style="font-size:10px; opacity:0.8;">کل مسابقه</span>
