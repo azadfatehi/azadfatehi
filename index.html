@@ -1366,28 +1366,6 @@ if (document.getElementById("restartBtn") || document.getElementById("playAgainB
         };
     }
 }
-// 🔇 صافی صوتی نهایی: مهار لوپ تشویق‌ها و خفه‌کردن قطعی نویزهای اضافه پرتاب
-if (typeof window.playLaunchSound === "function" || typeof playLaunchSound === "function") {
-    window.playLaunchSound = function() {}; // خفه کردن صدای خش‌خش قدیمی
-}
-setInterval(function() {
-    // 🔒 اگر انیمیشن در حال پرواز نیست، فرکانس تشویق و افسوس را درجا کات کن
-    if (typeof isMoving !== "undefined" && !isMoving && typeof audioCtx !== "undefined" && audioCtx) {
-        lastStadiumVoiceTime = Date.now(); 
-    }
-}, 500);
-// 🔇 صافی صوتی مستقل: خفه کردن قطعی صدای بم مزاحم پرتاب بدون خطر دستکاری خطوط بالا
-window.addEventListener("load", function() {
-    if (typeof window.playLaunchSound === "function" || typeof playLaunchSound === "function") {
-        window.playLaunchSound = function() { 
-            // ❌ این تابع قدیمی کاملاً خالی و بی‌صدا شد تا نویز پرتاب ریشه‌کن شود
-        };
-    }
-});
-// 🔇 قطع قطعی و اجباری موتور صوتی و بستن خروجی صدا
-if (typeof audioCtx !== "undefined" && audioCtx) { audioCtx.close(); }
-window.AudioContext = window.webkitAudioContext = function() { return { createOscillator: () => ({ connect:()=>{}, start:()=>{}, stop:()=>{}, frequency:{setValueAtTime:()=>{}, exponentialRampToValueAtTime:()=>{}, linearRampToValueAtTime:()=>{}} }), createGain: () => ({ connect:()=>{}, gain:{setValueAtTime:()=>{}, exponentialRampToValueAtTime:()=>{}} }), createBufferSource: () => ({ connect:()=>{}, start:()=>{}, stop:()=>{}, disconnect:()=>{} }), createBiquadFilter: () => ({ connect:()=>{}, frequency:{setValueAtTime:()=>{}}, Q:{setValueAtTime:()=>{}} }), createBuffer: () => ({ getChannelData: () => new Float32Array(10) }), destination: {}, currentTime: 0, sampleRate: 44100 }; };
-HTMLMediaElement.prototype.play = function() { return Promise.resolve(); };
 
     </script>
 </body>
