@@ -252,7 +252,8 @@
             <option value="10">۱۰ تیله</option>
         </select>
 
-        <button class="stadium-btn success" id="closeDrawer" style="width:100%; font-size:15px; font-weight:900; margin-top:15px; border-radius:16px;">همه چی عالی شد ! بریم </button>
+        <button type="button" class="stadium-btn" style="width:100%; margin-top:15px; padding:12px; background:linear-gradient(135deg, #ffd700 0%, #ff8c00 100%); color:#1a1a2e; font-weight:900; font-size:14px; border:1px solid #fff59d; border-radius:16px; box-shadow: 0 4px 15px rgba(255, 193, 7, 0.35); cursor:pointer;" onclick="if(typeof openCentralStadiumShop==='function'){ openCentralStadiumShop(); } else { showGameToast('🏪 در حال آماده سازی ویترین فروشگاه...'); }">👑 ورود به فروشگاه و صرافی مرکزی</button>
+        <button class="stadium-btn success" id="closeDrawer" style="width:100%; font-size:15px; font-weight:900; margin-top:10px; border-radius:16px;">همه چی عالی شد ! بریم </button>
     </div>
 
     <!-- 📊 جدول کارنامه نهایی مسابقات تراز وسط و شیک -->
@@ -279,10 +280,9 @@
     </div>
     <!-- 🏟️ بوم و هدر اصلی بازی زنده استادیوم -->
     <!-- 🕹️ هدر عمودی اصلاح‌شده: افزودن دکمه صرافی مرکزی به جمع کلیدهای بازی -->
-    <div id="gameHeader">
-        <button type="button" id="backToMenuBtn" onclick="if(typeof isReturningToMenu!=='undefined') isReturningToMenu=true; gameLoopRunning=false; handleFinalExit();">🔙 منوی اصلی</button>
-        <button type="button" id="shopBtn" onclick="if(typeof openCentralStadiumShop==='function') openCentralStadiumShop();">🏪 فروشگاه بازار</button>
-        <button type="button" id="exitBtn" onclick="handleFinalExit();">🚪 خروج قطعی</button>
+    <div id="gameHeader" style="position:absolute; top:16px; right:16px; display:none; flex-direction:row; gap:8px; z-index:120; background:none !important;">
+        <button type="button" id="backToMenuBtn" title="منوی اصلی" style="width:38px !important; height:38px !important; min-width:38px !important; border-radius:50% !important; background:rgba(14,14,38,0.65) !important; backdrop-filter:blur(6px); border:1px solid rgba(0,176,255,0.5) !important; color:#fff !important; font-size:16px !important; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0 !important;" onclick="if(typeof isReturningToMenu!=='undefined') isReturningToMenu=true; gameLoopRunning=false; handleFinalExit();">🏠</button>
+        <button type="button" id="exitBtn" title="خروج" style="width:38px !important; height:38px !important; min-width:38px !important; border-radius:50% !important; background:rgba(14,14,38,0.65) !important; backdrop-filter:blur(6px); border:1px solid rgba(255,82,82,0.5) !important; color:#ff5252 !important; font-size:15px !important; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0 !important;" onclick="handleFinalExit();">✖</button>
     </div>
     <canvas id="canvas"></canvas>
 
