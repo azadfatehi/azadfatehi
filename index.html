@@ -183,7 +183,11 @@
     <div id="setupMenu">
         
         <!-- ☰ دکمه همبرگری مستقل در گوشه چپ بالای صفحه -->
-        <div id="gearBtn" title="تنظیمات پیشرفته استادیوم" style="position:absolute; top:20px; left:20px; width:44px; height:44px; border-radius:12px; background:rgba(10,12,28,0.85); border:2px solid #00b0ff; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; color:#00b0ff; z-index:110; box-shadow:0 4px 15px rgba(0,0,0,0.5);">☰</div>
+        <!-- ☰ دکمه همبرگری و 🚪 دکمه خروج از حساب در گوشه چپ بالا -->
+        <div style="position:absolute; top:20px; left:20px; display:flex; gap:10px; z-index:110;">
+            <div id="gearBtn" title="تنظیمات پیشرفته استادیوم" style="width:44px; height:44px; border-radius:12px; background:rgba(10,12,28,0.85); border:2px solid #00b0ff; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; color:#00b0ff; box-shadow:0 4px 15px rgba(0,0,0,0.5);">☰</div>
+            <div title="خروج از حساب کاربری" style="width:44px; height:44px; border-radius:12px; background:rgba(10,12,28,0.85); border:2px solid #ff5252; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:18px; color:#ff5252; box-shadow:0 4px 15px rgba(0,0,0,0.5);" onclick="localStorage.removeItem('currentNationalId'); location.reload();">🚪</div>
+        </div>
 
         <!-- 📊 جدول واحد و مستقل: نام بازیکن، دارایی فعلی و سابقه ۳ رقابت اخیر -->
         <div id="playerHistoryCard" style="position:absolute; top:30px; right:20px; width:245px; background:rgba(10,12,28,0.88); backdrop-filter:blur(10px); border:2px solid #ffd700; border-radius:18px; padding:14px; color:#fff; font-size:12px; z-index:110; box-shadow:0 10px 25px rgba(0,0,0,0.6); text-align:right;">
