@@ -284,6 +284,11 @@
         <button type="button" id="backToMenuBtn" title="منوی اصلی" style="width:38px !important; height:38px !important; min-width:38px !important; border-radius:50% !important; background:rgba(14,14,38,0.65) !important; backdrop-filter:blur(6px); border:1px solid rgba(0,176,255,0.5) !important; color:#fff !important; font-size:16px !important; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0 !important;" onclick="if(typeof isReturningToMenu!=='undefined') isReturningToMenu=true; gameLoopRunning=false; handleFinalExit();">🏠</button>
         <button type="button" id="exitBtn" title="خروج" style="width:38px !important; height:38px !important; min-width:38px !important; border-radius:50% !important; background:rgba(14,14,38,0.65) !important; backdrop-filter:blur(6px); border:1px solid rgba(255,82,82,0.5) !important; color:#ff5252 !important; font-size:15px !important; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0 !important;" onclick="handleFinalExit();">✖</button>
     </div>
+	    <!-- 💰 نوار نمایش نام و موجودی بانک تیله بازیکن در صفحه اصلی بازی -->
+    <div id="liveWalletBar" style="position:fixed; top:16px; left:16px; background:rgba(14,14,38,0.75); backdrop-filter:blur(8px); border:1px solid rgba(255,215,0,0.45); border-radius:14px; padding:8px 14px; color:#fff; font-size:12px; font-weight:bold; z-index:120; display:none; align-items:center; gap:8px; box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+        <span id="liveWalletText">💰 بانک: ۰ تیله</span>
+    </div>
+
     <canvas id="canvas"></canvas>
 
     <!-- ⚠️ کادر پاپ‌آ‌پ اخطار و پیام‌های سیستم استادیوم -->
@@ -1387,6 +1392,19 @@ window.addEventListener("load", function() {
         };
     }
 });
+// 🔄 به‌روزرسانی خودکار نوار موجودی تیله در صفحه بازی
+setInterval(function() {
+    let bar = document.getElementById("liveWalletBar");
+    let txt = document.getElementById("liveWalletText");
+    let canvasEl = document.getElementById("canvas");
+    if (!bar || !txt || !canvasEl) return;
+    if (canvasEl.style.display === "block") {
+        bar.style.display = "flex";
+        let uid = localStorage.getItem("currentNationalId") || (typeof currentNationalId !== "undefined" ? currentNationalId : "");
+        let bal = uid ? (localStorage.getItem(`pmarbles_${uid}`) || 0) : "مهمان";
+        txt.innerText = uid ? `💰 بانک: ${bal} تیله` : "💰 بانک: حالت مهمان";
+    } else { bar.style.display = "none"; }
+}, 1000);
 
     </script>
 </body>
