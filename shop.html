@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-select=no">
-    <title>صرافی مجلل و روشن استادیوم تیله‌بازی</title>
+    <title>فروشگاه</title>
     <style>
         /* ☀️ پس‌زمینه بسیار روشن، پرانرژی و مچ شده با تم استادیوم */
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -82,7 +82,7 @@
     " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(255, 179, 0, 0.5)';" 
        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(255, 179, 0, 0.3)';"
     >
-        ❌ خروج از فروشگاه استادیوم
+        ❌ خروج و انصراف
     </a>
 </div>
 
@@ -94,40 +94,40 @@
         <div class="products-grid">
             <!-- محصول ۱: زمرد -->
             <div class="product-card">
-                <div class="marble-glow"><img src="emerald.png" alt="زمرد" onerror="this.src='6.png'"></div>
-                <div class="product-name">تیله زمرد</div>
+                <div class="marble-glow"><img src="emerald.png" alt="تیله شانس" onerror="this.src='1.png'"></div>
+                <div class="product-name">تیله شانس</div>
                 <div class="product-price">۵,۰۰۰ تومان</div>
                 <div class="qty-box"><span>تعداد:</span><input type="number" id="qty_emerald" value="1" min="1"></div>
-                <button class="action-btn" onclick="requestPurchase('emerald.png', 5000, 'qty_emerald', 'زمرد')">🪙 خرید</button>
+                <button class="action-btn" onclick="requestPurchase('emerald.png', 5000, 'qty_emerald', 'تیله شانس')">🪙 خرید</button>
             </div>
             <!-- محصول ۲: یاقوت -->
             <div class="product-card">
-                <div class="marble-glow"><img src="ruby.png" alt="یاقوت" onerror="this.src='6.png'"></div>
-                <div class="product-name">تیله یاقوت</div>
+                <div class="marble-glow"><img src="ruby.png" alt="تیله برد" onerror="this.src='2.png'"></div>
+                <div class="product-name">تیله برد</div>
                 <div class="product-price">۱۲,۰۰۰ تومان</div>
                 <div class="qty-box"><span>تعداد:</span><input type="number" id="qty_ruby" value="1" min="1"></div>
-                <button class="action-btn" onclick="requestPurchase('ruby.png', 12000, 'qty_ruby', 'یاقوت')">🪙 خرید </button>
+                <button class="action-btn" onclick="requestPurchase('ruby.png', 12000, 'qty_ruby', 'تیله برد')">🪙 خرید </button>
             </div>
             <!-- محصول ۳: کبالت -->
             <div class="product-card">
-                <div class="marble-glow"><img src="cobalt.png" alt="کبالت" onerror="this.src='6.png'"></div>
-                <div class="product-name">تیله کبالت</div>
+                <div class="marble-glow"><img src="cobalt.png" alt="کبالت" onerror="this.src='3.png'"></div>
+                <div class="product-name">رویا تیله</div>
                 <div class="product-price">۴,۰۰۰ تومان</div>
                 <div class="qty-box"><span>تعداد:</span><input type="number" id="qty_cobalt" value="1" min="1"></div>
                 <button class="action-btn" onclick="requestPurchase('cobalt.png', 4000, 'qty_cobalt', 'کبالت')">🪙 خرید </button>
             </div>
             <!-- محصول ۴: طلایی سلطنتی -->
             <div class="product-card">
-                <div class="marble-glow"><img src="gold.png" alt="طلایی" onerror="this.src='6.png'"></div>
-                <div class="product-name">طلایی سلطنتی</div>
+                <div class="marble-glow"><img src="gold.png" alt="طلایی" onerror="this.src='4.png'"></div>
+                <div class="product-name">تیله عشق</div>
                 <div class="product-price">۱۵,۰۰۰ تومان</div>
                 <div class="qty-box"><span>تعداد:</span><input type="number" id="qty_gold" value="1" min="1"></div>
                 <button class="action-btn" onclick="requestPurchase('gold.png', 15000, 'qty_gold', 'طلایی')">🪙 خرید </button>
             </div>
             <!-- محصول ۵: بلور الماس -->
             <div class="product-card">
-                <div class="marble-glow"><img src="diamond.png" alt="الماس" onerror="this.src='6.png'"></div>
-                <div class="product-name">بلور الماس</div>
+                <div class="marble-glow"><img src="diamond.png" alt="الماس" onerror="this.src='5.png'"></div>
+                <div class="product-name">الماس تیله</div>
                 <div class="product-price">۲۵,۰۰۰ تومان</div>
                 <div class="qty-box"><span>تعداد:</span><input type="number" id="qty_diamond" value="1" min="1"></div>
                 <button class="action-btn" onclick="requestPurchase('diamond.png', 25000, 'qty_diamond', 'الماس')">🪙 خرید </button>
@@ -135,7 +135,7 @@
             <!-- product ۶: عقیق سیاه -->
             <div class="product-card">
                 <div class="marble-glow"><img src="onyx.png" alt="عقیق" onerror="this.src='6.png'"></div>
-                <div class="product-name">عقیق سیاه</div>
+                <div class="product-name">تک تیله</div>
                 <div class="product-price">۹,۰۰۰ تومان</div>
                 <div class="qty-box"><span>تعداد:</span><input type="number" id="qty_onyx" value="1" min="1"></div>
                 <button class="action-btn" onclick="requestPurchase('onyx.png', 9000, 'qty_onyx', 'عقیق')">🪙 خرید </button>
@@ -143,7 +143,7 @@
         </div>
         <!-- کادر فاکتور و اطلاعات حساب ادمین -->
         <div class="bank-info-box" id="bankInfoBox">
-            <div style="font-weight: 900; color: #b8860b; margin-bottom: 5px;">👑 صرافی مرکزی و هوشمند استادیوم</div>
+            <div style="font-weight: 900; color: #b8860b; margin-bottom: 5px;"> اطلاعات فروش </div>
             <div>لطفاً مبلغ کل را به شماره کارت زیر کارت‌به‌کارت فرمایید:</div>
             <strong style="color:#b8860b; font-size:16px; display:block; margin:6px 0; letter-spacing: 1px;">۶۰۳۷-۹۹۷۹-۱۲۳۴-۵۶۷۸</strong>
             <div>سپس شناسه پیگیری یا شماره فیش تراکنش خود را ثبت کنید:</div>
@@ -153,8 +153,8 @@
 
         <!-- کارتابل معامله شخص به شخص روشن -->
         <div class="transfer-box" style="margin-top:25px; border-top:1px solid rgba(212,175,55,0.3); padding-top:20px;">
-            <label style="display:block; text-align:center; color:#b8860b; font-weight:900; font-size:13px; margin-bottom:12px;">🤝 کارتابل رسمی انتقال مالکیت به کد ملی دیگر</label>
-            <input type="text" pattern="[0-9]*" inputmode="numeric" maxlength="10" id="transferTargetIdInput" placeholder="کد ملی خریدار (۱۰ رقمی)">
+            <label style="display:block; text-align:center; color:#b8860b; font-weight:900; font-size:13px; margin-bottom:12px;">🤝 انتقال شخصی با کد رمز</label>
+            <input type="text" pattern="[1-9]*" inputmode="numeric" maxlength="4" id="transferTargetIdInput" placeholder="کد رمز" >
             <input type="number" id="transferAmountInput" placeholder="تعداد تیله برای انتقال">
             <button class="action-btn btn-orange" onclick="executeMarbleTransfer()">💰 ثبت معامله و کسر دارایی</button>
         </div>
@@ -247,7 +247,7 @@
             if (reqIndex === -1) return;
             let req = allRequests[reqIndex];
             if (action === "approve") {
-                let currentMarbles = parseInt(localStorage.getItem(`marbles_${req.buyerId}`)) || 10;
+                let currentMarbles = parseInt(localStorage.getItem(`marbles_${req.buyerId}`)) || 4;
                 let newBalance = currentMarbles + req.quantity;
                 localStorage.setItem(`marbles_${req.buyerId}`, newBalance);
                 if (req.buyerId === localStorage.getItem("currentNationalId")) { localStorage.setItem("totalMarblesOwned", newBalance); }
@@ -260,18 +260,18 @@
         }
 
         function executeMarbleTransfer() {
-            let totalMarblesOwned = parseInt(localStorage.getItem(`marbles_${activeUserId}`)) || 10;
+            let totalMarblesOwned = parseInt(localStorage.getItem(`marbles_${activeUserId}`)) || 4;
             let targetId = document.getElementById("transferTargetIdInput").value.trim();
             let amountInput = document.getElementById("transferAmountInput");
             let transferAmount = amountInput ? parseInt(amountInput.value) : 0;
-            if (targetId.length !== 10 || isNaN(targetId)) { alert("⚠️ کد ملی خریدار باید دقیقاً ۱۰ رقم عددی باشد."); return; }
+            if (targetId.length !== 4 || isNaN(targetId)) { alert("⚠️ کد ملی خریدار باید دقیقاً ۱۰ رقم عددی باشد."); return; }
             if (targetId === activeUserId) { alert("⚠️ شما نمی‌توانید به کد ملی خودتان تیله انتقال دهید!"); return; }
             if (isNaN(transferAmount) || transferAmount < 1) { alert("⚠️ تعداد تیله معتبر نیست."); return; }
             if (totalMarblesOwned < transferAmount) { alert("❌ موجودی تیله‌های کارتابل شما کافی نیست."); return; }
             let buyerName = localStorage.getItem(`name_${targetId}`);
             if (!buyerName) { alert("❌ کد ملی مقصد در استادیوم ثبت‌نام نکرده است!"); return; }
             totalMarblesOwned -= transferAmount;
-            let buyerCurrentMarbles = parseInt(localStorage.getItem(`marbles_${targetId}`)) || 10;
+            let buyerCurrentMarbles = parseInt(localStorage.getItem(`marbles_${targetId}`)) || 4;
             localStorage.setItem(`marbles_${activeUserId}`, totalMarblesOwned);
             localStorage.setItem("totalMarblesOwned", totalMarblesOwned);
             localStorage.setItem(`marbles_${targetId}`, buyerCurrentMarbles + transferAmount);
@@ -287,7 +287,7 @@ function openStadiumStoreModal() {
     const newShopFrame = document.getElementById("shop");
     if (newShopFrame) {
         newShopFrame.style.display = "flex"; // بالا آوردن دکان جدید ۶ تایی شما
-        activeUserId = localStorage.getItem("currentNationalId") || currentNationalId || "1234567890";
+        activeUserId = localStorage.getItem("currentNationalId") || currentNationalId || "22373";
         if (typeof checkAdminAccess === "function") { checkAdminAccess(); }
     } else {
         alert("⚠️ لایه صرافی روشن با شناسه id='shop' پیدا نشد. لطفاً گام اول را دوباره کپی کنید.");
